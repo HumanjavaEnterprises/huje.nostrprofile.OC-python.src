@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.3] - 2026-12-16
+
+### Fixed
+
+- Replaced the retired NostrKeep relay default with `wss://relay.nostrkey.com` in the support scripts, examples, SKILL docs and ClawHub metadata. Kind 0 profiles are accepted and served there without AUTH. Added a test that fails if a shipped file names the retired relay.
+
 ## 0.2.2 — 2026-07-21
 
 ### Security

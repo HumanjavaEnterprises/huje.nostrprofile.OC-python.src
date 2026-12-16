@@ -27,7 +27,7 @@ DEFAULT_RELAYS = [
     "wss://relay.damus.io",
     "wss://nos.lol",
     "wss://relay.nostr.band",
-    "wss://relay.nostrkeep.com",
+    "wss://relay.nostrkey.com",
 ]
 DICEBEAR_BASE = "https://api.dicebear.com/9.x"
 

@@ -9,7 +9,7 @@ from nostr_profile import Profile, publish_profile, get_profile, update_profile
 
 async def main():
     identity = Identity.from_nsec(os.environ["NOSTR_NSEC"])
-    relay = os.environ.get("NOSTR_RELAY", "wss://relay.nostrkeep.com")
+    relay = os.environ.get("NOSTR_RELAY", "wss://relay.nostrkey.com")
 
     # Create and publish a profile
     profile = Profile(

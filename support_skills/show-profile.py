@@ -11,7 +11,7 @@ import sys
 
 PROFILE_FILE = "/home/openclaw/.openclaw/workspace/nostr-profile.json"
 PUBLIC_FILE = "/home/openclaw/.openclaw/workspace/nostr-identity.json"
-DEFAULT_RELAY = "wss://relay.nostrkeep.com"
+DEFAULT_RELAY = "wss://relay.nostrkey.com"
 
 relay = sys.argv[1] if len(sys.argv) > 1 else None
 

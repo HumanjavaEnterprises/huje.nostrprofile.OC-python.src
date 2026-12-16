@@ -188,7 +188,7 @@ from nostr_profile import get_profile
 from nostrkey import Identity
 
 me = Identity.load("my-identity.nostrkey", passphrase=os.environ["NOSTRKEY_PASSPHRASE"])
-profile = asyncio.run(get_profile(me.public_key_hex, "wss://relay.nostrkeep.com"))
+profile = asyncio.run(get_profile(me.public_key_hex, "wss://relay.nostrkey.com"))
 if profile:
     print(f"Name: {profile.name}")
     print(f"About: {profile.about}")
@@ -205,7 +205,7 @@ from nostrkey import Identity
 from nostr_profile import update_profile
 
 me = Identity.load("my-identity.nostrkey", passphrase=os.environ["NOSTRKEY_PASSPHRASE"])
-relay = os.environ.get("NOSTR_RELAY", "wss://relay.nostrkeep.com")
+relay = os.environ.get("NOSTR_RELAY", "wss://relay.nostrkey.com")
 
 # Only the fields you pass will change — everything else stays the same
 asyncio.run(update_profile(me, relay, about="New bio text"))
@@ -234,7 +234,7 @@ import asyncio
 from nostr_profile import get_profile
 
 async def lookup():
-    profile = await get_profile("their_pubkey_hex", "wss://relay.nostrkeep.com")
+    profile = await get_profile("their_pubkey_hex", "wss://relay.nostrkey.com")
     if profile:
         print(f"{profile.name}: {profile.about}")
 

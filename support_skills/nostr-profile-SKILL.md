@@ -146,7 +146,7 @@ import asyncio
 from nostr_profile import get_profile
 
 async def lookup():
-    profile = await get_profile("their_pubkey_hex", "wss://relay.nostrkeep.com")
+    profile = await get_profile("their_pubkey_hex", "wss://relay.nostrkey.com")
     if profile:
         print(f"{profile.name}: {profile.about}")
 

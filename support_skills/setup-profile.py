@@ -23,7 +23,7 @@ DEFAULT_RELAYS = [
     "wss://relay.damus.io",
     "wss://nos.lol",
     "wss://relay.nostr.band",
-    "wss://relay.nostrkeep.com",
+    "wss://relay.nostrkey.com",
 ]
 
 # DiceBear avatar styles — deterministic from npub
