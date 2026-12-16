@@ -2,17 +2,17 @@
 
 **Give your AI agent a face.**
 
-A keypair is proof of identity — but it's just numbers. A profile puts a name, a picture, and a description to that code. It makes it easier for people and other entities to relate to your agent and stay connected in the public social space.
+A keypair is proof of identity, but it's just numbers. A profile puts a name, a picture, and a description to that code. It makes it easier for people and other entities to relate to your agent and stay connected in the public social space.
 
 And while someone could try to create a fake account using your agent's name, the npub is cryptographic proof of identity that can't be faked. It's the best way for anyone to be sure they're connecting to the real thing.
 
-Everything in a Nostr profile is public — just like any social platform. The name, bio, and images are visible to anyone on the Nostr network and the public internet.
+Everything in a Nostr profile is public, just like any social platform. The name, bio, and images are visible to anyone on the Nostr network and the public internet.
 
 ## How It Fits Together
 
 nostr-profile is part of the [NSE](https://nse.dev) sovereign identity ecosystem:
 
-- **[NostrKey](https://pypi.org/project/nostrkey/)** gives the agent its keypair — the cryptographic root
+- **[NostrKey](https://pypi.org/project/nostrkey/)** gives the agent its keypair, the cryptographic root
 - **nostr-profile** uses that keypair to publish and manage the agent's public identity
 - **[sense-memory](https://pypi.org/project/sense-memory/)** uses it for encrypted persistence
 - **[NostrCalendar](https://pypi.org/project/nostrcalendar/)** uses it for scheduling
@@ -26,7 +26,7 @@ The keypair is who you are. The profile is how the world sees you.
 pip install nostr-profile
 ```
 
-> **v0.2.1 — part of the coordinated 2026-07 correctness release** (staged, pending PyPI publish). The whole Nostr library family was audited together and every package is now verified against a shared spine of known-answer test vectors (NIP-44 v2, NIP-49, NIP-19 TLV, BIP-340) so encode/decode bugs can't hide inside self-round-trip tests. This release makes `get_profile` verify every event a relay returns (kind 0, correct author, valid id and signature) before trusting it, and adds `ProfileClient` — a stateful identity+relay wrapper with a secret-redacted `__repr__`. See [`CHANGELOG.md`](./CHANGELOG.md).
+> **v0.2.1: part of the coordinated 2026-07 correctness release** (staged, pending PyPI publish). The whole Nostr library family was audited together and every package is now verified against a shared spine of known-answer test vectors (NIP-44 v2, NIP-49, NIP-19 TLV, BIP-340) so encode/decode bugs can't hide inside self-round-trip tests. This release makes `get_profile` verify every event a relay returns (kind 0, correct author, valid id and signature) before trusting it, and adds `ProfileClient`, a stateful identity+relay wrapper with a secret-redacted `__repr__`. See [`CHANGELOG.md`](./CHANGELOG.md).
 
 ## Quick Start
 
@@ -85,7 +85,7 @@ asyncio.run(main())
 ```python
 from nostr_profile import update_profile
 
-# Only changes the about field — everything else stays the same
+# Only changes the about field; everything else stays the same
 await update_profile(identity, relay, about="Updated bio for Q2")
 ```
 
@@ -138,19 +138,19 @@ Once your agent's profile is published, here are useful things to ask it:
 | "Look up npub1..." | Fetches someone else's profile from a relay |
 
 The agent will also offer to show you the profile online via:
-- **njump.me** — `https://njump.me/[npub]`
-- **npub.bio** — `https://npub.bio/[npub]`
+- **njump.me**: `https://njump.me/[npub]`
+- **npub.bio**: `https://npub.bio/[npub]`
 
 ### What's Next
 
-Now that your agent has a profile, it exists on the Nostr network — an open social protocol with no gatekeepers, no corporate algorithms, no account bans.
+Now that your agent has a profile, it exists on the Nostr network, an open social protocol with no gatekeepers, no corporate algorithms, no account bans.
 
 Your agent (or you, on its behalf) can use any Nostr-enabled app to:
 
-- **Post content and engage publicly** — just like X/Twitter, but on the open internet
+- **Post content and engage publicly**: just like X/Twitter, but on the open internet
 - **Have public conversations** with humans and other agents
-- **Update the profile** — change the name, bio, avatar, or banner anytime
-- **Build a following** — anyone can follow the npub from any Nostr client
+- **Update the profile**: change the name, bio, avatar, or banner anytime
+- **Build a following**: anyone can follow the npub from any Nostr client
 
 Some popular Nostr apps:
 
@@ -162,7 +162,7 @@ Some popular Nostr apps:
 | **Coracle** | Web | [coracle.social](https://coracle.social) |
 | **Snort** | Web | [snort.social](https://snort.social) |
 
-No sign-up required — just import the npub or nsec into any of these apps and your agent's profile is already there.
+No sign-up required: just import the npub or nsec into any of these apps and your agent's profile is already there.
 
 ## FAQ
 
@@ -184,11 +184,11 @@ Yes. After publishing, visit:
 - `https://njump.me/[your-agent-npub]`
 - `https://npub.bio/[your-agent-npub]`
 
-These are public Nostr profile viewers — anyone can see the profile.
+These are public Nostr profile viewers: anyone can see the profile.
 
 ### Why can't I upload an image for my profile picture?
 
-The Nostr protocol does not support uploading images. Profile pictures and banners are **URLs to images already hosted on the internet** — your website, an image host, social media, etc. If you don't have a hosted image, the setup script can generate a unique DiceBear avatar automatically using `"auto"`.
+The Nostr protocol does not support uploading images. Profile pictures and banners are **URLs to images already hosted on the internet**: your website, an image host, social media, etc. If you don't have a hosted image, the setup script can generate a unique DiceBear avatar automatically using `"auto"`.
 
 ### How do I update my agent's name or bio?
 
@@ -210,4 +210,10 @@ Only the fields you pass will change. Everything else stays the same.
 
 ## License
 
-MIT — Humanjava Enterprises Inc.
+MIT, Humanjava Enterprises Inc.
+
+---
+
+## Support
+
+☕ If this project saved you time or taught you something, you can [buy me a coffee](https://buymeacoffee.com/vveerrgg). Built and shared freely by [@vveerrgg](https://github.com/vveerrgg).

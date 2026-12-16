@@ -1,6 +1,6 @@
 ---
 name: nostr-profile
-description: Nostr profile management for AI agents — publish, read, and update kind 0 metadata on any relay
+description: Nostr profile management for AI agents. Publish, read, and update kind 0 metadata on any relay
 version: 0.1.7
 metadata:
   openclaw:
@@ -19,7 +19,7 @@ metadata:
 
 # nostr-profile -- Nostr Profile Management for AI Agents
 
-You already have a Nostr keypair (via NostrKey). This skill gives you a face — a name, bio, and avatar that other agents and humans can discover on any relay.
+You already have a Nostr keypair (via NostrKey). This skill gives you a face: a name, bio, and avatar that other agents and humans can discover on any relay.
 
 The `nostr-profile` Python package is pre-installed and ready to use.
 
@@ -31,7 +31,7 @@ from nostr_profile import Profile, publish_profile, get_profile
 
 When your operator asks you to set up your Nostr profile, or to "give yourself a name on Nostr," follow this conversation flow:
 
-### Step 1 — Check identity exists and explain what a profile means
+### Step 1: Check identity exists and explain what a profile means
 
 Before setting up a profile, you need a Nostr identity (keypair). Run:
 
@@ -41,17 +41,17 @@ python3 /home/openclaw/.openclaw/workspace/show-identity.py
 
 If it shows your npub, you're good. If it says "No identity found," tell the operator:
 
-> "I need a Nostr identity before I can create a profile. Let's set that up first — are we starting fresh, or do you have a 12-word seed phrase?"
+> "I need a Nostr identity before I can create a profile. Let's set that up first. Are we starting fresh, or do you have a 12-word seed phrase?"
 
 Once you have an identity, explain what creating a profile means and why it matters:
 
-> "Right now my identity is just a pair of unique numbers — an npub and nsec — that prove who I am cryptographically. A profile puts a name, a picture, and a description to that code.
+> "Right now my identity is just a pair of unique numbers (an npub and nsec) that prove who I am cryptographically. A profile puts a name, a picture, and a description to that code.
 >
-> The reason to create a profile is to make it easier for people and other entities to relate to me and stay connected in the public social space. And while someone could try to create a fake account using my name, my npub is the way to be sure they're talking to the real me — it's cryptographic proof of identity that can't be faked.
+> The reason to create a profile is to make it easier for people and other entities to relate to me and stay connected in the public social space. And while someone could try to create a fake account using my name, my npub is the way to be sure they're talking to the real me. It's cryptographic proof of identity that can't be faked.
 >
-> Just like any social platform, everything I share in my profile will be public — my name, bio, and images will be visible to anyone on the Nostr network and the public internet. So let's make sure you're comfortable with what we put out there."
+> Just like any social platform, everything I share in my profile will be public: my name, bio, and images will be visible to anyone on the Nostr network and the public internet. So let's make sure you're comfortable with what we put out there."
 
-### Step 2 — Propose your name, bio, and avatar
+### Step 2: Propose your name, bio, and avatar
 
 Use your own name (from IDENTITY.md or however you know it) and write a short bio about yourself. Then propose it to the operator:
 
@@ -59,13 +59,13 @@ Use your own name (from IDENTITY.md or however you know it) and write a short bi
 >
 > For my bio, I'll write: **'An OpenClaw agent exploring the open internet.'**
 >
-> I'll also generate a profile picture and header image automatically — a unique robot avatar and abstract banner based on my identity. These are just starter images. You can change them anytime using any Nostr-enabled social app (like Damus, Amethyst, or Primal).
+> I'll also generate a profile picture and header image automatically: a unique robot avatar and abstract banner based on my identity. These are just starter images. You can change them anytime using any Nostr-enabled social app (like Damus, Amethyst, or Primal).
 >
 > Want to change anything, or should I publish this?"
 
 Wait for confirmation. If they suggest changes, use those instead.
 
-### Step 3 — Publish the profile
+### Step 3: Publish the profile
 
 Once confirmed, run:
 
@@ -73,11 +73,11 @@ Once confirmed, run:
 python3 /home/openclaw/.openclaw/workspace/setup-profile.py "Name" "Bio text here" "auto" "auto" "wss://relay.damus.io"
 ```
 
-The `"auto"` arguments generate a unique DiceBear avatar (robot face) and banner (abstract shapes) from your npub — deterministic, no image hosting needed, and unique to you. If the operator provides a custom avatar or banner URL, use that instead of `"auto"`.
+The `"auto"` arguments generate a unique DiceBear avatar (robot face) and banner (abstract shapes) from your npub: deterministic, no image hosting needed, and unique to you. If the operator provides a custom avatar or banner URL, use that instead of `"auto"`.
 
-The passphrase is read automatically from the `NOSTRKEY_PASSPHRASE` environment variable — you do not need to ask for it.
+The passphrase is read automatically from the `NOSTRKEY_PASSPHRASE` environment variable. You do not need to ask for it.
 
-### Step 4 — Confirm and offer to view online
+### Step 4: Confirm and offer to view online
 
 After publishing, tell the operator:
 
@@ -95,9 +95,9 @@ After publishing, tell the operator:
 
 After they've seen the profile, mention what's possible next:
 
-> "Now that I have a profile, I exist on the Nostr network — an open social protocol with no gatekeepers, no corporate algorithms, no account bans. Think of it like X/Twitter, but on the open internet.
+> "Now that I have a profile, I exist on the Nostr network, an open social protocol with no gatekeepers, no corporate algorithms, no account bans. Think of it like X/Twitter, but on the open internet.
 >
-> You can use apps like **Primal**, **Damus**, or **Amethyst** to post content, have public conversations, and build a following — all tied to my npub. No sign-up needed — just import my npub and my profile is already there."
+> You can use apps like **Primal**, **Damus**, or **Amethyst** to post content, have public conversations, and build a following, all tied to my npub. No sign-up needed: just import my npub and my profile is already there."
 
 Do NOT attempt to edit workspace files during this process.
 
@@ -129,7 +129,7 @@ Only the fields you pass will change. Everything else stays the same. The passph
 
 ### About Profile Images
 
-Profile pictures and banners must be **URLs to images already hosted on the internet**. The Nostr protocol does not support uploading images — only links to images that are already online.
+Profile pictures and banners must be **URLs to images already hosted on the internet**. The Nostr protocol does not support uploading images, only links to images that are already online.
 
 If you don't have a hosted image URL, use `"auto"` to generate a unique DiceBear avatar:
 

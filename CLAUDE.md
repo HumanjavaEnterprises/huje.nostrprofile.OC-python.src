@@ -11,20 +11,20 @@ pytest -v
 
 ## Structure
 
-- `src/nostr_profile/` — package source
-  - `types.py` — Profile dataclass, field validation, metadata serialization, diff
-  - `publish.py` — publish_profile, update_profile (kind 0 replaceable events), ProfileClient (stateful identity+relay wrapper with redacted __repr__)
-  - `read.py` — get_profile (fetch kind 0 from relay, verify-before-use)
-- `tests/` — pytest suite
-- `clawhub/` — OpenClaw skill metadata
-- `examples/` — runnable examples
+- `src/nostr_profile/`: package source
+  - `types.py`: Profile dataclass, field validation, metadata serialization, diff
+  - `publish.py`: publish_profile, update_profile (kind 0 replaceable events), ProfileClient (stateful identity+relay wrapper with redacted __repr__)
+  - `read.py`: get_profile (fetch kind 0 from relay, verify-before-use)
+- `tests/`: pytest suite
+- `clawhub/`: OpenClaw skill metadata
+- `examples/`: runnable examples
 
 ## Conventions
 
 - Python 3.10+, hatchling build, ruff linter (100 char line length)
 - Dependency: `nostrkey>=0.3.0` only (needs `nostrkey.events.verify_event` for relay event verification)
 - Import matches package name: `pip install nostr-profile` → `from nostr_profile import Profile`
-- Kind 0 metadata is a replaceable event — publishing overwrites the previous profile
+- Kind 0 metadata is a replaceable event: publishing overwrites the previous profile
 - `update_profile` fetches current, merges changes, republishes (no field clobbering)
 - `from_metadata` tolerates both `name` and `display_name` keys (client compatibility)
 - URLs validated as HTTP/HTTPS, capped at 2048 chars

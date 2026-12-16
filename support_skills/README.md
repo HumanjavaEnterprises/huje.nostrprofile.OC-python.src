@@ -1,4 +1,4 @@
-# Support Skills — nostr-profile for OpenClaw
+# Support Skills: nostr-profile for OpenClaw
 
 Ready-to-deploy workspace files for OpenClaw operators whose agents don't support `clawhub install` or lack file-discovery tools.
 
@@ -22,7 +22,7 @@ Ready-to-deploy workspace files for OpenClaw operators whose agents don't suppor
 
 ## Setup
 
-### Step 1 — Install in Docker image
+### Step 1: Install in Docker image
 
 ```dockerfile
 RUN pip3 install --no-cache-dir --break-system-packages nostr-profile==0.1.7
@@ -30,7 +30,7 @@ RUN pip3 install --no-cache-dir --break-system-packages nostr-profile==0.1.7
 
 Rebuild: `docker compose build --no-cache <service> && docker compose up -d <service>`
 
-### Step 2 — Copy scripts to workspace
+### Step 2: Copy scripts to workspace
 
 ```bash
 docker cp support_skills/setup-profile.py <container>:/path/to/workspace/setup-profile.py
@@ -38,11 +38,11 @@ docker cp support_skills/show-profile.py <container>:/path/to/workspace/show-pro
 docker cp support_skills/nostr-profile-SKILL.md <container>:/path/to/workspace/nostr-profile-SKILL.md
 ```
 
-### Step 3 — Update TOOLS.md
+### Step 3: Update TOOLS.md
 
 Paste the contents of `TOOLS-snippet.md` into your agent's `TOOLS.md`.
 
-### Step 4 — Test
+### Step 4: Test
 
 Start a new conversation and ask:
 

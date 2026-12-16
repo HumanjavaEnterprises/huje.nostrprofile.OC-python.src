@@ -1,9 +1,9 @@
-"""Data types for nostr-profile — Nostr kind 0 metadata."""
+"""Data types for nostr-profile: Nostr kind 0 metadata."""
 
 import re
 from dataclasses import dataclass
 
-# Kind 0 — replaceable metadata event (NIP-01)
+# Kind 0: replaceable metadata event (NIP-01)
 KIND_METADATA = 0
 
 # Validation limits
@@ -56,7 +56,7 @@ class Profile:
     """A Nostr profile (kind 0 metadata).
 
     Maps to the NIP-01 kind 0 event content JSON. All fields are optional
-    except display_name — an agent needs at least a name.
+    except display_name: an agent needs at least a name.
 
     Attributes:
         name: Display name (max 100 chars).
@@ -118,7 +118,7 @@ class Profile:
     def from_metadata(cls, data: dict) -> "Profile":
         """Parse from a kind 0 content dict.
 
-        Tolerant of missing and malformed fields — only name is required.
+        Tolerant of missing and malformed fields: only name is required.
         Fields that fail validation (e.g. malformed URLs from other clients)
         are silently dropped rather than crashing the entire parse.
         """
@@ -136,7 +136,7 @@ class Profile:
         if len(about) > MAX_ABOUT_LENGTH:
             about = about[:MAX_ABOUT_LENGTH]
 
-        # Validate optional fields — drop silently if malformed
+        # Validate optional fields: drop silently if malformed
         def _safe_url(val: str) -> str:
             if not isinstance(val, str):
                 return ""

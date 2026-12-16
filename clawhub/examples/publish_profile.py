@@ -32,7 +32,7 @@ async def main():
         print(f"  NIP-05: {fetched.nip05}")
 
     # Update just the about field
-    event_id = await update_profile(identity, relay, about="Updated bio — now with scheduling!")
+    event_id = await update_profile(identity, relay, about="Updated bio, now with scheduling!")
     print(f"\nProfile updated: {event_id}")
 
 

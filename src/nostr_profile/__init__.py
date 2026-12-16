@@ -1,4 +1,4 @@
-"""nostr-profile — Nostr profile management for OpenClaw AI agents."""
+"""nostr-profile: Nostr profile management for OpenClaw AI agents."""
 
 from .types import Profile
 from .publish import ProfileClient, publish_profile, update_profile

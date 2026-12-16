@@ -6,7 +6,7 @@ Usage: python3 update-profile.py [--name "Name"] [--about "Bio"] [--picture "URL
 Only the fields you pass will be changed. Everything else stays the same.
 
 Note: Profile images (picture, banner) must be URLs to images already hosted
-on the internet. The Nostr protocol does not support uploading images — only
+on the internet. The Nostr protocol does not support uploading images, only
 links to images that are already online. If you don't have a hosted image,
 you can use "auto" to generate a DiceBear avatar from your npub.
 
@@ -44,13 +44,13 @@ if not args or "--help" in args or "-h" in args:
     print('  --about   "Bio / description"')
     print('  --picture "URL" or "auto" for DiceBear robot avatar')
     print('  --banner  "URL" or "auto" for DiceBear shapes banner')
-    print('  --website "https://..." — your website URL')
-    print('  --lud16   "user@domain.tld" — Lightning address for payments')
-    print('  --nip05   "user@domain.tld" — NIP-05 verification identifier')
+    print('  --website "https://..." (your website URL)')
+    print('  --lud16   "user@domain.tld" (Lightning address for payments)')
+    print('  --nip05   "user@domain.tld" (NIP-05 verification identifier)')
     print('  --relay   "wss://..." (default: fan-out to 4 relays)')
     print()
     print("Note: Images must be URLs to pictures already hosted online.")
-    print("Nostr does not support uploading images — only links.")
+    print("Nostr does not support uploading images, only links.")
     sys.exit(0)
 
 fields = {}

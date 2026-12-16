@@ -6,7 +6,7 @@ Usage: python3 setup-profile.py "Name" "About/bio" [avatar_url] [banner_url] [re
 If avatar_url is empty or "auto", generates a DiceBear robot avatar from the npub.
 If banner_url is empty or "auto", generates a DiceBear shapes banner from the npub.
 
-Loads identity using NOSTRKEY_PASSPHRASE env var — no need to ask the operator.
+Loads identity using NOSTRKEY_PASSPHRASE env var, no need to ask the operator.
 """
 import asyncio
 import json
@@ -26,7 +26,7 @@ DEFAULT_RELAYS = [
     "wss://relay.nostrkey.com",
 ]
 
-# DiceBear avatar styles — deterministic from npub
+# DiceBear avatar styles, deterministic from npub
 DICEBEAR_BASE = "https://api.dicebear.com/9.x"
 AVATAR_STYLE = "bottts"       # robot faces
 BANNER_STYLE = "shapes"       # abstract shapes
@@ -34,14 +34,14 @@ BANNER_STYLE = "shapes"       # abstract shapes
 if len(sys.argv) < 3:
     print('Usage: python3 setup-profile.py "Name" "About" [avatar_url] [banner_url] [relay_url]')
     print()
-    print("  Name       — display name (required)")
-    print("  About      — bio/description (required)")
-    print('  avatar_url — profile picture URL (optional, "auto" for DiceBear robot)')
-    print('  banner_url — banner image URL (optional, "auto" for DiceBear shapes)')
-    print("  relay_url  — relay to publish to (optional; default: publish to all default relays)")
+    print("  Name:       display name (required)")
+    print("  About:      bio/description (required)")
+    print('  avatar_url: profile picture URL (optional, "auto" for DiceBear robot)')
+    print('  banner_url: banner image URL (optional, "auto" for DiceBear shapes)')
+    print("  relay_url:  relay to publish to (optional; default: publish to all default relays)")
     print()
     print('If avatar or banner is empty or "auto", a unique DiceBear image is')
-    print("generated from your npub — deterministic, no hosting needed.")
+    print("generated from your npub: deterministic, no hosting needed.")
     sys.exit(1)
 
 name = sys.argv[1]

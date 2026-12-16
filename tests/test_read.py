@@ -1,4 +1,4 @@
-"""Tests for profile reading — validation only (no relay needed)."""
+"""Tests for profile reading: validation only (no relay needed)."""
 
 import pytest
 

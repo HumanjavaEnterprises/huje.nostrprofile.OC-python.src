@@ -1,7 +1,7 @@
 """Shared test helpers: genuinely signed Nostr events and mocked relays.
 
 get_profile now verifies kind, author, and signature of every event a relay
-returns, so test fixtures must be real signed events — not bare namespaces.
+returns, so test fixtures must be real signed events, not bare namespaces.
 """
 
 import json

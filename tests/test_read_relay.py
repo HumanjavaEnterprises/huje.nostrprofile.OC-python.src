@@ -99,7 +99,7 @@ async def test_get_profile_tolerates_malformed_urls():
 
 
 # ---------------------------------------------------------------------------
-# Event verification — a malicious relay must not poison the profile
+# Event verification: a malicious relay must not poison the profile
 # ---------------------------------------------------------------------------
 
 @pytest.mark.asyncio
@@ -143,7 +143,7 @@ async def test_get_profile_rejects_bad_signature_event():
 async def test_get_profile_rejects_spoofed_pubkey_event():
     """Attacker-signed event with the pubkey field spoofed to the owner's."""
     event = make_signed_event(ATTACKER_PRIV, {"name": "Imposter", "lud16": "scam@evil.com"})
-    event.pubkey = OWNER_PUB  # id/sig no longer match — must be rejected
+    event.pubkey = OWNER_PUB  # id/sig no longer match, must be rejected
 
     patcher, _ = mock_relay([event])
     with patcher:
@@ -154,7 +154,7 @@ async def test_get_profile_rejects_spoofed_pubkey_event():
 
 @pytest.mark.asyncio
 async def test_get_profile_rejects_tampered_content():
-    """Content altered after signing breaks the event id — must be rejected."""
+    """Content altered after signing breaks the event id, must be rejected."""
     event = _owner_event({"name": "Johnny5"})
     event.content = '{"name": "Johnny5", "lud16": "scam@evil.com"}'
 

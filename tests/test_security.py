@@ -1,4 +1,4 @@
-"""Security tests — red team audit fixes."""
+"""Security tests: red team audit fixes."""
 
 import json
 from unittest.mock import MagicMock
@@ -304,7 +304,7 @@ def test_profileclient_repr_shows_relay_url():
 
 
 def test_profileclient_str_does_not_contain_nsec():
-    """str(client) must also be safe — falls through to __repr__."""
+    """str(client) must also be safe: falls through to __repr__."""
     identity = _FakeIdentity()
     client = ProfileClient(identity, "wss://relay.example.com")
     s = str(client)

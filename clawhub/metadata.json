@@ -2,7 +2,7 @@
   "slug": "nostr-profile",
   "name": "nostr-profile",
   "version": "0.2.3",
-  "summary": "Nostr profile management for AI agents — publish, read, and update kind 0 metadata on any relay",
+  "summary": "Nostr profile management for AI agents. Publish, read, and update kind 0 metadata on any relay",
   "author": {
     "name": "Humanjava Enterprises",
     "url": "https://huje.tools"

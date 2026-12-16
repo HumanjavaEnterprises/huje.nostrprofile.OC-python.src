@@ -1,12 +1,19 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- Adopted the shared open source repo standard: SECURITY.md with private GitHub reporting, CONTRIBUTING.md, CODE_OF_CONDUCT.md, issue and pull request templates, and a Support section in the README. All contact goes through GitHub.
+- Punctuation cleanup across docs, comments and messages. No behavior change.
+
 ## [0.2.3] - 2026-12-16
 
 ### Fixed
 
 - Replaced the retired NostrKeep relay default with `wss://relay.nostrkey.com` in the support scripts, examples, SKILL docs and ClawHub metadata. Kind 0 profiles are accepted and served there without AUTH. Added a test that fails if a shipped file names the retired relay.
 
-## 0.2.2 — 2026-07-21
+## [0.2.2] - 2026-07-21
 
 ### Security
 
@@ -22,7 +29,7 @@
   against the local nostrkey 0.3.5 build: full suite and `pip-audit` green on
   `cryptography` 49.
 
-## 0.2.1 — 2026-07-19
+## [0.2.1] - 2026-07-19
 
 ### Reconciliation
 
@@ -34,7 +41,7 @@
 
 ### Added
 
-- `ProfileClient` — stateful convenience wrapper holding an identity + relay
+- `ProfileClient`: stateful convenience wrapper holding an identity + relay
   URL, exposing `publish`, `update`, and `get`. Its `__repr__` is redacted
   (truncated pubkey + relay URL only) so identity secrets never leak in logs
   or tracebacks. `get()` delegates to the verified `get_profile`.
@@ -44,7 +51,7 @@
 - `nostrkey` dependency floor raised to `>=0.3.0` (required for
   `nostrkey.events.verify_event`, used by the July security fix).
 
-## 0.1.10 — 2026-07-17
+## [0.1.10] - 2026-07-17
 
 ### Security
 
@@ -54,7 +61,7 @@
   check are skipped; if none survive, `get_profile` returns `None`.
   Previously the first event returned by the relay was parsed blindly, so a
   malicious or buggy relay could substitute an arbitrary event as the
-  "profile" — and because `update_profile` merges the fetched profile and
+  "profile", and because `update_profile` merges the fetched profile and
   re-signs it under the caller's key, forged relay data (e.g. a scam `lud16`
   or `nip05`) could be re-published under the agent's own identity.
 - Among valid events, the newest `created_at` wins (kind 0 is replaceable).

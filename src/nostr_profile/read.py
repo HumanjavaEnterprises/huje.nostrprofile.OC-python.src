@@ -13,7 +13,7 @@ _PUBKEY_HEX_RE = re.compile(r"^[0-9a-f]{64}$")
 
 # Safety limits
 _MAX_EVENTS = 100
-_MAX_CONTENT_SIZE = 65_536  # 64 KB — generous for kind 0
+_MAX_CONTENT_SIZE = 65_536  # 64 KB, generous for kind 0
 _RELAY_TIMEOUT = 15  # seconds
 
 
@@ -67,7 +67,7 @@ async def get_profile(
     # kind 0, actually authored by the requested pubkey, and carry a valid
     # id + signature. Kind 0 is replaceable, so among the survivors the
     # newest created_at wins. Anything else (forged, mismatched, tampered)
-    # is skipped — a malicious relay must not be able to poison the profile.
+    # is skipped: a malicious relay must not be able to poison the profile.
     best = None
     for event in events:
         try:

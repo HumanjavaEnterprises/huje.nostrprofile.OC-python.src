@@ -107,7 +107,7 @@ async def test_publish_profile_calls_relay_publish():
 
 
 # ---------------------------------------------------------------------------
-# update_profile — merges with existing
+# update_profile: merges with existing
 # ---------------------------------------------------------------------------
 
 @pytest.mark.asyncio

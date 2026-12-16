@@ -34,7 +34,7 @@ class ProfileClient:
         self._relay_url = relay_url
 
     def __repr__(self) -> str:
-        """Redacted repr — never expose identity secrets."""
+        """Redacted repr: never expose identity secrets."""
         return (
             f"ProfileClient(pubkey={self._identity.public_key_hex[:8]}..., "
             f"relay_url={self._relay_url!r})"
@@ -75,7 +75,7 @@ async def publish_profile(
     """Publish a complete profile to a relay.
 
     This replaces any existing profile for this identity. Kind 0 events
-    are replaceable — the relay keeps only the latest one.
+    are replaceable: the relay keeps only the latest one.
 
     Args:
         identity: The NostrKey identity to publish as.
