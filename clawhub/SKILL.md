@@ -1,7 +1,7 @@
 ---
 name: nostr-profile
 description: Nostr profile management for AI agents — publish, read, and update kind 0 metadata on any relay
-version: 0.2.1
+version: 0.2.3
 metadata:
   openclaw:
     requires:
