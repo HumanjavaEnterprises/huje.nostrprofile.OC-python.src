@@ -34,4 +34,4 @@ pytest -v
 - Name max 100 chars, about max 2000 chars
 - Relay queries capped at 100 events
 - `to_metadata` only includes non-empty fields
-- Version must be bumped in 4 places: pyproject.toml, __init__.py, clawhub/SKILL.md, clawhub/metadata.json
+- Version must be bumped in 5 places: pyproject.toml, __init__.py, clawhub/SKILL.md, clawhub/metadata.json, support_skills/nostr-profile-SKILL.md (`tests/test_doc_versions.py` checks the skill files)

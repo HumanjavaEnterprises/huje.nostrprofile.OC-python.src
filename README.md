@@ -26,7 +26,7 @@ The keypair is who you are. The profile is how the world sees you.
 pip install nostr-profile
 ```
 
-> **v0.2.1: part of the coordinated 2026-07 correctness release** (staged, pending PyPI publish). The whole Nostr library family was audited together and every package is now verified against a shared spine of known-answer test vectors (NIP-44 v2, NIP-49, NIP-19 TLV, BIP-340) so encode/decode bugs can't hide inside self-round-trip tests. This release makes `get_profile` verify every event a relay returns (kind 0, correct author, valid id and signature) before trusting it, and adds `ProfileClient`, a stateful identity+relay wrapper with a secret-redacted `__repr__`. See [`CHANGELOG.md`](./CHANGELOG.md).
+> **Coordinated 2026-07 correctness release.** The whole Nostr library family was audited together and is verified against a shared spine of known-answer test vectors (NIP-44 v2, NIP-49, NIP-19 TLV, BIP-340) so encode/decode bugs can't hide inside self-round-trip tests. `get_profile` verifies every event a relay returns (kind 0, correct author, valid id and signature) before trusting it. See [`CHANGELOG.md`](./CHANGELOG.md).
 
 ## Quick Start
 
@@ -129,10 +129,10 @@ The `support_skills/` folder contains ready-to-deploy workspace files. See [`sup
 
 1. Add `nostr-profile` to your Dockerfile:
    ```dockerfile
-   RUN pip3 install --no-cache-dir --break-system-packages nostr-profile==0.1.7
+   RUN pip3 install --no-cache-dir --break-system-packages "nostr-profile>=0.2.5"
    ```
 2. Set `NOSTRKEY_PASSPHRASE` in your `.env` file so the agent can sign autonomously
-3. Copy `support_skills/setup-profile.py` and `support_skills/show-profile.py` into your OC workspace
+3. Copy `support_skills/setup-profile.py`, `support_skills/show-profile.py`, `support_skills/update-profile.py` and `support_skills/nostr-profile-SKILL.md` into your OC workspace
 4. Paste the snippet from `support_skills/TOOLS-snippet.md` into your agent's `TOOLS.md`
 
 ### After Setup
@@ -178,7 +178,7 @@ No sign-up required: just import the npub or nsec into any of these apps and you
 
 The script needs to connect to a Nostr relay via WebSocket. If the relay is unreachable (e.g., behind a VPN that blocks certain hosts), the script will hang.
 
-**Fix:** Try a different relay. `wss://relay.damus.io` is widely reachable. Pass it as the 4th argument to `setup-profile.py`.
+**Fix:** Try a different relay. `wss://relay.damus.io` is widely reachable. Pass it as the 5th argument to `setup-profile.py`.
 
 ### Why doesn't the agent ask for a passphrase?
 
