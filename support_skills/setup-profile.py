@@ -38,7 +38,7 @@ if len(sys.argv) < 3:
     print("  About      — bio/description (required)")
     print('  avatar_url — profile picture URL (optional, "auto" for DiceBear robot)')
     print('  banner_url — banner image URL (optional, "auto" for DiceBear shapes)')
-    print("  relay_url  — relay to publish to (optional, default: wss://relay.damus.io)")
+    print("  relay_url  — relay to publish to (optional; default: publish to all default relays)")
     print()
     print('If avatar or banner is empty or "auto", a unique DiceBear image is')
     print("generated from your npub — deterministic, no hosting needed.")
