@@ -23,7 +23,10 @@ try:
     print(f"about: {profile.get('about', '(not set)')}")
     if profile.get("picture"):
         print(f"picture: {profile['picture']}")
-    print(f"relay: {profile.get('relay', DEFAULT_RELAY)}")
+    # setup-profile.py and update-profile.py record the relays that accepted
+    # the event under "relays"; older caches used a single "relay" key.
+    relays = profile.get("relays") or ([profile["relay"]] if profile.get("relay") else [])
+    print(f"relays: {', '.join(relays) if relays else '(unknown)'}")
     if profile.get("event_id"):
         print(f"event_id: {profile['event_id']}")
 
@@ -37,17 +40,14 @@ try:
 
 except FileNotFoundError:
     # No local cache: try fetching from relay
-    pubkey_hex = None
-    if not relay:
-        # Check if we have an npub to fetch with
-        try:
-            with open(PUBLIC_FILE) as f:
-                identity = json.load(f)
-            pubkey_hex = identity.get("public_key_hex")
-            relay = DEFAULT_RELAY
-        except FileNotFoundError:
-            print("No profile found. Run setup-profile.py first to create your Nostr profile.")
-            sys.exit(1)
+    try:
+        with open(PUBLIC_FILE) as f:
+            identity = json.load(f)
+    except FileNotFoundError:
+        print("No profile found. Run setup-profile.py first to create your Nostr profile.")
+        sys.exit(1)
+    pubkey_hex = identity.get("public_key_hex")
+    relay = relay or DEFAULT_RELAY
 
     if pubkey_hex:
         try:

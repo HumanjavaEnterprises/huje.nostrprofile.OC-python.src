@@ -1,6 +1,6 @@
-# Support Skills: nostr-profile for OpenClaw
+# Support Skills: nostr-profile
 
-Ready-to-deploy workspace files for OpenClaw operators whose agents don't support `clawhub install` or lack file-discovery tools.
+Ready-to-deploy workspace files for AI agent operators whose agents don't support `clawhub install` or lack file-discovery tools.
 
 ## Prerequisites
 
@@ -12,10 +12,10 @@ Ready-to-deploy workspace files for OpenClaw operators whose agents don't suppor
 
 | File | Purpose | Where to Put It |
 |------|---------|-----------------|
-| `setup-profile.py` | Publish your agent's Nostr profile (name, bio, avatar) | Copy into OC workspace root |
-| `show-profile.py` | Show current profile (no passphrase needed) | Copy into OC workspace root |
-| `update-profile.py` | Change specific profile fields without losing the rest | Copy into OC workspace root |
-| `nostr-profile-SKILL.md` | Agent-facing skill reference | Copy into OC workspace root |
+| `setup-profile.py` | Publish your agent's Nostr profile (name, bio, avatar) | Copy into agent workspace root |
+| `show-profile.py` | Show current profile (no passphrase needed) | Copy into agent workspace root |
+| `update-profile.py` | Change specific profile fields without losing the rest | Copy into agent workspace root |
+| `nostr-profile-SKILL.md` | Agent-facing skill reference | Copy into agent workspace root |
 | `TOOLS-snippet.md` | Paste block for your agent's TOOLS.md | Paste into existing TOOLS.md |
 
 ## Setup
@@ -23,7 +23,7 @@ Ready-to-deploy workspace files for OpenClaw operators whose agents don't suppor
 ### Step 1: Install in Docker image
 
 ```dockerfile
-RUN pip3 install --no-cache-dir --break-system-packages "nostr-profile>=0.2.5"
+RUN pip3 install --no-cache-dir --break-system-packages "nostr-profile>=0.2.6"
 ```
 
 Rebuild: `docker compose build --no-cache <service> && docker compose up -d <service>`

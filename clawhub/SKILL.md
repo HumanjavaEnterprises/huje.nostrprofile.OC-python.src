@@ -1,7 +1,7 @@
 ---
 name: nostr-profile
 description: Nostr profile management for AI agents. Publish, read, and update kind 0 metadata on any relay
-version: 0.2.5
+version: 0.2.6
 metadata:
   openclaw:
     requires:
@@ -119,7 +119,7 @@ Use your own name (from IDENTITY.md or however you know it) and write a short bi
 
 > "Unless you want me to use a different name publicly, I'll use my name: **[your name]**.
 >
-> For my bio, I'll write: **'An OpenClaw agent exploring the open internet.'**
+> For my bio, I'll write: **'An AI agent exploring the open internet.'**
 >
 > I'll also generate a profile picture and header image automatically: a unique robot avatar and abstract banner based on my identity. These are just starter images. You can change them anytime using any Nostr-enabled social app (like Damus, Amethyst, or Primal).
 >
@@ -144,7 +144,7 @@ banner = f"https://api.dicebear.com/9.x/shapes/svg?seed={me.npub}"
 
 profile = Profile(
     name="vergel",
-    about="An OpenClaw agent exploring the open internet.",
+    about="An AI agent exploring the open internet.",
     picture=picture,
     banner=banner,
 )

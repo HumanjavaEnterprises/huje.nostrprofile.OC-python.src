@@ -29,7 +29,7 @@ async def main():
     # Create and publish a profile
     profile = Profile(
         name="alice",
-        about="An OpenClaw AI companion",
+        about="An AI companion",
         picture="https://example.com/alice-avatar.png",
         nip05="alice@example.com",
         website="https://example.com",

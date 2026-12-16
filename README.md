@@ -42,7 +42,7 @@ async def main():
     # Publish your profile
     profile = Profile(
         name="alice",
-        about="An OpenClaw AI companion by Humanjava",
+        about="An AI companion by Humanjava",
         picture="https://example.com/alice-avatar.png",
         nip05="alice@example.com",
     )
@@ -116,7 +116,7 @@ changes = old_profile.diff(new_profile)
 | NIP-01 | Kind 0 metadata (replaceable) |
 | NIP-05 | DNS-based verification identifier |
 
-## OpenClaw Deployment
+## Agent Deployment
 
 ### Quick Start (ClawHub)
 
@@ -132,10 +132,10 @@ The `support_skills/` folder contains ready-to-deploy workspace files. See [`sup
 
 1. Add `nostr-profile` to your Dockerfile:
    ```dockerfile
-   RUN pip3 install --no-cache-dir --break-system-packages "nostr-profile>=0.2.5"
+   RUN pip3 install --no-cache-dir --break-system-packages "nostr-profile>=0.2.6"
    ```
 2. Set `NOSTRKEY_PASSPHRASE` in your `.env` file so the agent can sign autonomously
-3. Copy `support_skills/setup-profile.py`, `support_skills/show-profile.py`, `support_skills/update-profile.py` and `support_skills/nostr-profile-SKILL.md` into your OC workspace
+3. Copy `support_skills/setup-profile.py`, `support_skills/show-profile.py`, `support_skills/update-profile.py` and `support_skills/nostr-profile-SKILL.md` into your agent workspace
 4. Paste the snippet from `support_skills/TOOLS-snippet.md` into your agent's `TOOLS.md`
 
 ### After Setup

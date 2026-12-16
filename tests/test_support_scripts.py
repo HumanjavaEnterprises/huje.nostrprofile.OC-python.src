@@ -11,10 +11,11 @@ from pathlib import Path
 import pytest
 from nostrkey import Identity
 
-from tests.helpers import OWNER_PRIV, FakeRelays, make_signed_event
+from tests.helpers import OWNER_PRIV, OWNER_PUB, FakeRelays, make_signed_event
 
 SCRIPTS = Path(__file__).resolve().parent.parent / "support_skills"
 PROFILE_FILE = "/home/openclaw/.openclaw/workspace/nostr-profile.json"
+PUBLIC_FILE = "/home/openclaw/.openclaw/workspace/nostr-identity.json"
 RELAYS = [
     "wss://relay.damus.io",
     "wss://nos.lol",
@@ -110,3 +111,39 @@ def test_setup_script_exits_when_every_relay_rejects(cache, monkeypatch):
 
     assert exc.value.code == 1
     assert not cache.exists()
+
+
+def test_show_script_prints_relays_from_cache(cache, monkeypatch, capsys):
+    cache.write_text(json.dumps({"name": "J5", "about": "", "relays": RELAYS[:2]}))
+    monkeypatch.setattr(builtins, "open", _missing_identity(builtins.open))
+
+    _run(monkeypatch, "show-profile.py")
+
+    assert f"relays: {RELAYS[0]}, {RELAYS[1]}" in capsys.readouterr().out
+
+
+def test_show_script_fetches_from_given_relay(cache, monkeypatch, capsys, tmp_path):
+    identity = tmp_path / "nostr-identity.json"
+    identity.write_text(json.dumps({"npub": "npub1test", "public_key_hex": OWNER_PUB}))
+    real_open = builtins.open
+    monkeypatch.setattr(
+        builtins,
+        "open",
+        lambda p, *a, **k: real_open(str(identity) if p == PUBLIC_FILE else p, *a, **k),
+    )
+    FakeRelays({RELAYS[1]: [make_signed_event(OWNER_PRIV, {"name": "J5"})]}).install(monkeypatch)
+
+    _run(monkeypatch, "show-profile.py", RELAYS[1])
+
+    out = capsys.readouterr().out
+    assert "name: J5" in out
+    assert f"relay: {RELAYS[1]}" in out
+
+
+def _missing_identity(real_open):
+    def _open(p, *a, **k):
+        if p == PUBLIC_FILE:
+            raise FileNotFoundError(p)
+        return real_open(p, *a, **k)
+
+    return _open

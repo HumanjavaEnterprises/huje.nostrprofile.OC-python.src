@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "nostr-profile"
-version = "0.2.5"
-description = "Nostr profile management for OpenClaw AI agents. Publish, read, and update kind 0 metadata"
+version = "0.2.6"
+description = "Nostr profile management for AI agents. Publish, read, and update kind 0 metadata"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
@@ -16,7 +16,6 @@ keywords = [
     "nostr",
     "profile",
     "metadata",
-    "openclaw",
     "ai",
     "identity",
     "nip-01",
@@ -44,10 +43,10 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://huje.tools"
+Homepage = "https://nse.dev"
 Repository = "https://github.com/HumanjavaEnterprises/huje.nostrprofile.OC-python.src"
 Issues = "https://github.com/HumanjavaEnterprises/huje.nostrprofile.OC-python.src/issues"
-Documentation = "https://huje.tools"
+Documentation = "https://nse.dev"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/nostr_profile"]

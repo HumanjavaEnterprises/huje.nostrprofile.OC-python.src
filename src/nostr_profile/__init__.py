@@ -1,4 +1,4 @@
-"""nostr-profile: Nostr profile management for OpenClaw AI agents."""
+"""nostr-profile: Nostr profile management for AI agents."""
 
 from .types import Profile
 from .publish import (
@@ -10,7 +10,7 @@ from .publish import (
 )
 from .read import get_profile
 
-__version__ = "0.2.5"
+__version__ = "0.2.6"
 
 __all__ = [
     "Profile",

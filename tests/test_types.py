@@ -15,7 +15,7 @@ def test_profile_basic():
 def test_profile_full():
     p = Profile(
         name="Johnny5",
-        about="An OpenClaw AI companion",
+        about="An AI companion",
         picture="https://example.com/avatar.png",
         banner="https://example.com/banner.png",
         nip05="johnny5@example.com",

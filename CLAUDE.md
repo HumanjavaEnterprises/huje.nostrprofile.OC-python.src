@@ -1,6 +1,6 @@
 # nostr-profile
 
-Nostr profile management for OpenClaw AI agents. Part of the huje.tools ecosystem.
+Nostr profile management for AI agents. Part of NSE (Nostr Secure Enclave), see https://nse.dev.
 
 ## Build & Test
 
@@ -16,7 +16,7 @@ pytest -v
   - `publish.py`: publish_profile, update_profile, publish_profile_to_relays, update_profile_on_relays (kind 0 replaceable events), ProfileClient (stateful identity+relay wrapper with redacted __repr__)
   - `read.py`: get_profile (fetch kind 0 from relay, verify-before-use)
 - `tests/`: pytest suite
-- `clawhub/`: OpenClaw skill metadata
+- `clawhub/`: ClawHub skill bundle
 - `examples/`: runnable examples
 
 ## Conventions

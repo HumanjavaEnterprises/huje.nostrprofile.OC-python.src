@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.6] - 2026-12-16
+
+### Fixed
+
+- `support_skills/show-profile.py` shows the relays recorded in the local cache. Before, it read a `relay` key the setup and update scripts never write, so it always showed the default relay.
+- `support_skills/show-profile.py` with a relay argument and no cache now fetches the profile from that relay. Before, it printed "No profile found".
+- Docstrings in `types.py` now match the code: `name` is the required field, URL fields accept HTTP or HTTPS, `from_metadata` falls back to `display_name` and truncates long values, and `diff` compares only the modeled fields.
+
+### Changed
+
+- Docs, examples and package metadata describe the library for AI agents in general. Homepage and Documentation point to https://nse.dev.
+
 ## [0.2.5] - 2026-12-16
 
 ### Security

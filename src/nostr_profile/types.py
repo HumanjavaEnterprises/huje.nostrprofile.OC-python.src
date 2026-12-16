@@ -59,16 +59,16 @@ class Profile:
     """A Nostr profile (kind 0 metadata).
 
     Maps to the NIP-01 kind 0 event content JSON. All fields are optional
-    except display_name: an agent needs at least a name.
+    except name, which must be a non-empty string.
 
     Attributes:
         name: Display name (max 100 chars).
         about: Bio/description (max 2000 chars).
-        picture: Avatar URL (HTTPS).
-        banner: Banner image URL (HTTPS).
+        picture: Avatar URL (HTTP or HTTPS, max 2048 chars).
+        banner: Banner image URL (HTTP or HTTPS, max 2048 chars).
         nip05: NIP-05 verification identifier (user@domain.tld).
         lud16: Lightning address for payments (user@domain.tld).
-        website: Personal/project website URL.
+        website: Personal/project website URL (HTTP or HTTPS, max 2048 chars).
         extra: Kind 0 keys this type does not model (display_name, lud06,
             bot, anything else another client wrote), plus any modeled key
             whose value as read failed validation. Kept as read and
@@ -129,7 +129,9 @@ class Profile:
     def from_metadata(cls, data: dict) -> "Profile":
         """Parse from a kind 0 content dict.
 
-        Tolerant of missing and malformed fields: only name is required.
+        Tolerant of missing and malformed fields: only name is required, and
+        display_name is used when name is missing or empty. A name or about
+        longer than the limits is truncated.
         Fields that fail validation (e.g. malformed URLs from other clients)
         are left empty rather than crashing the entire parse; the value as
         read is kept in extra, next to the keys this type does not model,
@@ -149,7 +151,8 @@ class Profile:
         if len(about) > MAX_ABOUT_LENGTH:
             about = about[:MAX_ABOUT_LENGTH]
 
-        # Validate optional fields: drop silently if malformed
+        # Validate optional fields: leave empty if malformed (the value as read
+        # goes to extra below)
         def _safe_url(val: str) -> str:
             if not isinstance(val, str):
                 return ""
@@ -196,7 +199,8 @@ class Profile:
         """Compare two profiles and return what changed.
 
         Returns a dict mapping field name to (old_value, new_value)
-        for fields that differ.
+        for the modeled fields (PROFILE_FIELDS) that differ. extra is not
+        compared.
         """
         changes: dict[str, tuple] = {}
         for field_name in PROFILE_FIELDS:

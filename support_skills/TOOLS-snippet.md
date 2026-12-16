@@ -10,7 +10,7 @@ Paste the block below into your agent's `TOOLS.md` file.
 
 ## Paste this into your TOOLS.md:
 
-Replace `/home/openclaw/.openclaw/workspace` with your actual OC workspace path if different.
+Replace `/home/openclaw/.openclaw/workspace` with your actual agent workspace path if different.
 
 ```markdown
 ### Nostr Profile: Profile Management
