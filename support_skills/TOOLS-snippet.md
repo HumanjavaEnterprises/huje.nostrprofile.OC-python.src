@@ -38,7 +38,7 @@ The `nostr-profile` Python package is pre-installed. You can publish and manage 
 
 **About images:** Profile pictures and banners must be URLs to images already hosted on the internet. Nostr does not support uploading images, only links to images that are already online. Use "auto" for a DiceBear-generated image if you don't have a hosted URL.
 
-**Important:** Passphrase is read from NOSTRKEY_PASSPHRASE env var. You never need to ask for it.
+**Important:** Passphrase is read from NOSTRKEY_PASSPHRASE env var. Never ask for the passphrase.
 
 **Full SDK reference:** `/home/openclaw/.openclaw/workspace/nostr-profile-SKILL.md`
 ```

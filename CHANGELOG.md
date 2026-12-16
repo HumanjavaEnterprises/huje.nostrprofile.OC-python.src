@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.2.5] - 2026-12-16
+
+### Security
+
+- `publish_profile` and `update_profile` raise `RuntimeError` when the relay rejects the event. Before, a rejected profile was reported as published.
+- `update_profile` keeps kind 0 keys the `Profile` type does not model (`display_name`, `lud06`, `bot` and any others) in the new `Profile.extra` and writes them back unchanged. Before, an update dropped them.
+- `support_skills/update-profile.py` reads the newest verified profile across the relays, merges once and publishes the same signed event to every relay. Before, it merged per relay, so relays could end up with different profiles. If no profile is found and a relay could not be read, it stops and publishes nothing.
+- `support_skills/setup-profile.py` signs once and publishes the same event to every relay.
+- Both scripts write the local profile cache with mode 0600.
+- The SKILL docs now say one thing about the passphrase: never ask for it. It is read from the `NOSTRKEY_PASSPHRASE` environment variable.
+- The examples load the encrypted identity file first (`NOSTRKEY_FILE`, `NOSTRKEY_PASSPHRASE`). A raw `NOSTR_NSEC` still works as a fallback.
+- Requires `nostrkey>=0.3.8`: relay events are verified in `subscribe`, publish matches the relay's OK by event id, and plaintext `ws://` relays are rejected.
+
+### Added
+
+- `publish_profile_to_relays` and `update_profile_on_relays`: sign once, publish the same event to several relays, and report which relays failed.
+- `Profile.extra` and `nostr_profile.types.PROFILE_FIELDS`.
+
 ## [0.2.4] - 2026-12-16
 
 ### Changed

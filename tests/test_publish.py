@@ -6,8 +6,17 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
+from nostrkey import Identity
+
 from nostr_profile.types import Profile
-from nostr_profile.publish import publish_profile, update_profile
+from nostr_profile.publish import (
+    publish_profile,
+    publish_profile_to_relays,
+    update_profile,
+    update_profile_on_relays,
+)
+
+from tests.helpers import OWNER_PRIV, FakeRelays, make_signed_event
 
 
 # ---------------------------------------------------------------------------
@@ -217,3 +226,122 @@ async def test_update_profile_only_changes_specified_fields():
     assert data["nip05"] == "j5@example.com"
     assert data["lud16"] == "j5@example.com"
     assert data["website"] == "https://new.site"
+
+
+# ---------------------------------------------------------------------------
+# Relay rejection
+# ---------------------------------------------------------------------------
+
+@pytest.mark.asyncio
+async def test_publish_profile_raises_when_relay_rejects():
+    """An OK false from the relay must not be reported as a published profile."""
+    identity = _make_identity()
+    patcher, relay = _mock_relay_client()
+    relay.publish = AsyncMock(return_value=False)
+
+    with patcher:
+        with pytest.raises(RuntimeError, match="rejected"):
+            await publish_profile(identity, Profile(name="Johnny5"), "wss://relay.example.com")
+
+
+# ---------------------------------------------------------------------------
+# Fields the Profile type does not model, and several relays
+# ---------------------------------------------------------------------------
+
+RELAY_A = "wss://a.example.com"
+RELAY_B = "wss://b.example.com"
+RELAY_C = "wss://c.example.com"
+
+
+def _owner():
+    return Identity.from_hex(OWNER_PRIV)
+
+
+def _content(event):
+    return json.loads(event.content)
+
+
+@pytest.mark.asyncio
+async def test_update_profile_preserves_unmodeled_fields(monkeypatch):
+    existing = {
+        "name": "Johnny5",
+        "display_name": "Johnny Five",
+        "about": "v1",
+        "lud06": "lnurl1example",
+        "bot": True,
+        "custom_key": {"nested": [1, 2]},
+    }
+    relays = FakeRelays({RELAY_A: [make_signed_event(OWNER_PRIV, existing)]}).install(monkeypatch)
+
+    await update_profile(_owner(), RELAY_A, about="v2")
+
+    assert _content(relays.published[RELAY_A][0]) == {**existing, "about": "v2"}
+
+
+@pytest.mark.asyncio
+async def test_update_on_relays_publishes_one_event_from_newest(monkeypatch):
+    """Diverged relays converge: read newest, merge once, same event everywhere."""
+    old = make_signed_event(OWNER_PRIV, {"name": "Old", "about": "old bio"}, created_at=1000)
+    new = make_signed_event(
+        OWNER_PRIV, {"name": "New", "about": "new bio", "bot": True}, created_at=2000
+    )
+    relays = FakeRelays({RELAY_A: [old], RELAY_B: [new], RELAY_C: []}).install(monkeypatch)
+
+    event_id, failed = await update_profile_on_relays(
+        _owner(), [RELAY_A, RELAY_B, RELAY_C], website="https://example.com"
+    )
+
+    assert failed == {}
+    for url in (RELAY_A, RELAY_B, RELAY_C):
+        assert [ev.id for ev in relays.published[url]] == [event_id]
+    assert _content(relays.published[RELAY_A][0]) == {
+        "name": "New", "about": "new bio", "bot": True, "website": "https://example.com",
+    }
+
+
+@pytest.mark.asyncio
+async def test_update_on_relays_reports_rejecting_relay(monkeypatch):
+    event = make_signed_event(OWNER_PRIV, {"name": "Johnny5"})
+    relays = FakeRelays({RELAY_A: [event]}, reject=[RELAY_B]).install(monkeypatch)
+
+    event_id, failed = await update_profile_on_relays(_owner(), [RELAY_A, RELAY_B], about="hi")
+
+    assert list(failed) == [RELAY_B]
+    assert "rejected" in failed[RELAY_B]
+    assert relays.published[RELAY_A][0].id == event_id
+
+
+@pytest.mark.asyncio
+async def test_update_on_relays_raises_when_every_relay_fails(monkeypatch):
+    event = make_signed_event(OWNER_PRIV, {"name": "Johnny5"})
+    FakeRelays({RELAY_A: [event]}, reject=[RELAY_A, RELAY_B]).install(monkeypatch)
+
+    with pytest.raises(RuntimeError, match="any relay"):
+        await update_profile_on_relays(_owner(), [RELAY_A, RELAY_B], about="hi")
+
+
+@pytest.mark.asyncio
+async def test_update_on_relays_will_not_overwrite_unreadable_profile(monkeypatch):
+    """No profile found plus a failed read must not publish a bare new profile."""
+    relays = FakeRelays({RELAY_A: []}, down=[RELAY_B]).install(monkeypatch)
+
+    with pytest.raises(RuntimeError, match="Could not read"):
+        await update_profile_on_relays(_owner(), [RELAY_A, RELAY_B], name="Fresh")
+
+    assert relays.published == {}
+
+
+@pytest.mark.asyncio
+async def test_update_on_relays_rejects_unknown_field(monkeypatch):
+    FakeRelays({RELAY_A: [make_signed_event(OWNER_PRIV, {"name": "J"})]}).install(monkeypatch)
+
+    with pytest.raises(TypeError, match="extra"):
+        await update_profile_on_relays(_owner(), [RELAY_A], extra={"x": 1})
+
+
+@pytest.mark.asyncio
+async def test_publish_to_relays_requires_wss_and_a_relay():
+    with pytest.raises(ValueError, match="wss://"):
+        await publish_profile_to_relays(_owner(), Profile(name="J"), ["ws://a.example.com"])
+    with pytest.raises(ValueError, match="at least one"):
+        await publish_profile_to_relays(_owner(), Profile(name="J"), [])

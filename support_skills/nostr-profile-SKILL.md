@@ -75,7 +75,7 @@ python3 /home/openclaw/.openclaw/workspace/setup-profile.py "Name" "Bio text her
 
 The `"auto"` arguments generate a unique DiceBear avatar (robot face) and banner (abstract shapes) from your npub: deterministic, no image hosting needed, and unique to you. If the operator provides a custom avatar or banner URL, use that instead of `"auto"`.
 
-The passphrase is read automatically from the `NOSTRKEY_PASSPHRASE` environment variable. You do not need to ask for it.
+The passphrase is read automatically from the `NOSTRKEY_PASSPHRASE` environment variable. Never ask for the passphrase.
 
 ### Step 4: Confirm and offer to view online
 
@@ -168,7 +168,7 @@ asyncio.run(lookup())
 ## Security Rules
 
 - **Never display or log your nsec.** Load identity from the encrypted `.nostrkey` file.
-- **Ask for the passphrase when you need to sign.** Publishing and updating profiles requires signing, which requires the private key.
+- **Never ask for the passphrase.** Signing reads it from the `NOSTRKEY_PASSPHRASE` environment variable. If it is not set, tell the operator to set it in the environment. Do not ask them to type it into the conversation, where it would be logged.
 - **Reading profiles is public.** No passphrase needed to view your own or anyone else's profile.
 - **URLs must be HTTPS.** FTP, file://, and other schemes are rejected.
 

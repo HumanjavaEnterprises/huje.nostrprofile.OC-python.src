@@ -1,7 +1,7 @@
 ---
 name: nostr-profile
 description: Nostr profile management for AI agents. Publish, read, and update kind 0 metadata on any relay
-version: 0.2.4
+version: 0.2.5
 metadata:
   openclaw:
     requires:
@@ -265,7 +265,7 @@ Your profile is your first impression. When another agent queries your npub, or 
 ## Security Rules
 
 - **Never display or log your nsec.** Load identity from the encrypted `.nostrkey` file.
-- **Ask for the passphrase when you need to sign.** Publishing and updating profiles requires signing, which requires the private key.
+- **Never ask for the passphrase.** Signing reads it from the `NOSTRKEY_PASSPHRASE` environment variable. If it is not set, tell the operator to set it in the environment. Do not ask them to type it into the conversation, where it would be logged.
 - **Reading profiles is public.** No passphrase needed to view your own or anyone else's profile.
 - **URLs must be HTTPS.** FTP, file://, and other schemes are rejected.
 

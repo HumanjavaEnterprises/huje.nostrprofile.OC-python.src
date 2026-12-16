@@ -176,3 +176,29 @@ def test_from_metadata_truncates_long_about():
     data = {"name": "Johnny5", "about": "x" * 5000}
     p = Profile.from_metadata(data)
     assert len(p.about) == 2000
+
+
+# ---------------------------------------------------------------------------
+# Kind 0 fields the Profile type does not model
+# ---------------------------------------------------------------------------
+
+def test_from_metadata_keeps_unmodeled_fields_in_extra():
+    profile = Profile.from_metadata(
+        {"name": "J5", "about": "bio", "display_name": "Johnny", "lud06": "lnurl1x", "bot": True}
+    )
+    assert profile.extra == {"display_name": "Johnny", "lud06": "lnurl1x", "bot": True}
+
+
+def test_to_metadata_round_trips_unmodeled_fields():
+    data = {"name": "J5", "display_name": "Johnny", "bot": True, "unknown": [1, 2]}
+    assert Profile.from_metadata(data).to_metadata() == data
+
+
+def test_to_metadata_modeled_fields_win_over_extra():
+    profile = Profile(name="J5", extra={"name": "Imposter", "bot": True})
+    assert profile.to_metadata() == {"name": "J5", "bot": True}
+
+
+def test_extra_defaults_to_empty():
+    assert Profile(name="J5").extra == {}
+    assert Profile(name="J5").to_metadata() == {"name": "J5"}

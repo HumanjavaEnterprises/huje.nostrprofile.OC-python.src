@@ -22,14 +22,16 @@ pytest -v
 ## Conventions
 
 - Python 3.10+, hatchling build, ruff linter (100 char line length)
-- Dependency: `nostrkey>=0.3.0` only (needs `nostrkey.events.verify_event` for relay event verification)
+- Dependency: `nostrkey>=0.3.8` only (needs `nostrkey.events.verify_event` for relay event verification)
 - Import matches package name: `pip install nostr-profile` → `from nostr_profile import Profile`
 - Kind 0 metadata is a replaceable event: publishing overwrites the previous profile
-- `update_profile` fetches current, merges changes, republishes (no field clobbering)
+- `update_profile` fetches current, merges changes, republishes (no field clobbering; kind 0 keys the type does not model ride along in `Profile.extra`)
+- Several relays: `publish_profile_to_relays` and `update_profile_on_relays` sign once and send the same event to every relay
+- A relay that answers OK false raises `RuntimeError`
 - `from_metadata` tolerates both `name` and `display_name` keys (client compatibility)
 - URLs validated as HTTP/HTTPS, capped at 2048 chars
 - NIP-05 and lud16 validated as user@domain.tld format
 - Name max 100 chars, about max 2000 chars
 - Relay queries capped at 100 events
 - `to_metadata` only includes non-empty fields
-- Version must be bumped in 3 places: pyproject.toml, __init__.py, clawhub/metadata.json
+- Version must be bumped in 4 places: pyproject.toml, __init__.py, clawhub/SKILL.md, clawhub/metadata.json

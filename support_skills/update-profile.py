@@ -18,7 +18,7 @@ import os
 import sys
 
 from nostrkey import Identity
-from nostr_profile import update_profile
+from nostr_profile import update_profile_on_relays
 
 IDENTITY_FILE = "/home/openclaw/.openclaw/workspace/my-identity.nostrkey"
 PUBLIC_FILE = "/home/openclaw/.openclaw/workspace/nostr-identity.json"
@@ -113,27 +113,14 @@ if fields.get("picture") == "auto":
 if fields.get("banner") == "auto":
     fields["banner"] = f"{DICEBEAR_BASE}/shapes/svg?seed={me.npub}"
 
-# Update on all relays
-async def main():
-    results = {}
-    for relay in relays:
-        try:
-            event_id = await update_profile(me, relay, **fields)
-            results[relay] = event_id
-        except Exception as e:
-            results[relay] = f"FAILED: {e}"
-    return results
-
-results = asyncio.run(main())
-
-successful = {r: eid for r, eid in results.items() if not str(eid).startswith("FAILED")}
-if not successful:
-    print("ERROR: Could not update profile on any relay.")
-    for relay, err in results.items():
-        print(f"  {relay}: {err}")
+# Read the newest profile across the relays, merge once, publish the same event to all
+try:
+    event_id, failed = asyncio.run(update_profile_on_relays(me, relays, **fields))
+except Exception as e:
+    print(f"ERROR: Could not update profile: {e}")
     sys.exit(1)
 
-event_id = list(successful.values())[0]
+successful = [r for r in relays if r not in failed]
 
 # Update local cache
 try:
@@ -143,10 +130,13 @@ except (FileNotFoundError, json.JSONDecodeError):
     profile_data = {}
 
 profile_data.update(fields)
-profile_data["relays"] = list(successful.keys())
+profile_data["relays"] = successful
 profile_data["event_id"] = event_id
 
-with open(PROFILE_FILE, "w") as f:
+# The cache holds public profile data only; 0600 keeps it private to the agent anyway.
+fd = os.open(PROFILE_FILE, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+with os.fdopen(fd, "w") as f:
+    os.fchmod(fd, 0o600)
     json.dump(profile_data, f, indent=2)
 
 print()
@@ -155,8 +145,7 @@ for key, value in fields.items():
     print(f"{key}: {value}")
 print(f"event_id: {event_id}")
 print(f"npub: {me.npub}")
-print(f"published_to: {', '.join(successful.keys())}")
-failed = set(results.keys()) - set(successful.keys())
+print(f"published_to: {', '.join(successful)}")
 if failed:
     print(f"failed: {', '.join(failed)}")
 print()

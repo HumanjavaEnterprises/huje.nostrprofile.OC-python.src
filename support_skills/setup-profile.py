@@ -14,7 +14,7 @@ import os
 import sys
 
 from nostrkey import Identity
-from nostr_profile import Profile, publish_profile
+from nostr_profile import Profile, publish_profile_to_relays
 
 IDENTITY_FILE = "/home/openclaw/.openclaw/workspace/my-identity.nostrkey"
 PUBLIC_FILE = "/home/openclaw/.openclaw/workspace/nostr-identity.json"
@@ -83,28 +83,14 @@ else:
 # Build profile
 profile = Profile(name=name, about=about, picture=picture, banner=banner)
 
-# Publish to all relays
-async def main():
-    results = {}
-    for relay in relays:
-        try:
-            event_id = await publish_profile(me, profile, relay)
-            results[relay] = event_id
-        except Exception as e:
-            results[relay] = f"FAILED: {e}"
-    return results
-
-results = asyncio.run(main())
-
-# Check if at least one succeeded
-successful = {r: eid for r, eid in results.items() if not str(eid).startswith("FAILED")}
-if not successful:
-    print("ERROR: Could not publish profile to any relay.")
-    for relay, err in results.items():
-        print(f"  {relay}: {err}")
+# Sign once and publish the same event to every relay
+try:
+    event_id, failed = asyncio.run(publish_profile_to_relays(me, profile, relays))
+except Exception as e:
+    print(f"ERROR: {e}")
     sys.exit(1)
 
-event_id = list(successful.values())[0]
+successful = [r for r in relays if r not in failed]
 
 # Save profile locally for reference
 profile_data = {
@@ -112,10 +98,13 @@ profile_data = {
     "about": about,
     "picture": picture,
     "banner": banner,
-    "relays": list(successful.keys()),
+    "relays": successful,
     "event_id": event_id,
 }
-with open(PROFILE_FILE, "w") as f:
+# The cache holds public profile data only; 0600 keeps it private to the agent anyway.
+fd = os.open(PROFILE_FILE, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+with os.fdopen(fd, "w") as f:
+    os.fchmod(fd, 0o600)
     json.dump(profile_data, f, indent=2)
 
 print()
@@ -126,8 +115,7 @@ print(f"picture: {picture}")
 print(f"banner: {banner}")
 print(f"event_id: {event_id}")
 print(f"npub: {me.npub}")
-print(f"published_to: {', '.join(successful.keys())}")
-failed = set(results.keys()) - set(successful.keys())
+print(f"published_to: {', '.join(successful)}")
 if failed:
     print(f"failed: {', '.join(failed)}")
 print()

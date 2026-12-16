@@ -4,7 +4,7 @@ import asyncio
 import re
 import json
 
-from nostrkey.events import verify_event
+from nostrkey.events import NostrEvent, verify_event
 from nostrkey.relay import RelayClient
 
 from .types import Profile, KIND_METADATA
@@ -25,19 +25,8 @@ def _validate_relay_url(relay_url: str) -> None:
         )
 
 
-async def get_profile(
-    pubkey_hex: str,
-    relay_url: str,
-) -> Profile | None:
-    """Fetch a user's profile from a relay.
-
-    Args:
-        pubkey_hex: The hex public key of the user.
-        relay_url: The relay URL to query.
-
-    Returns:
-        The Profile if found, None otherwise.
-    """
+async def _get_profile_event(pubkey_hex: str, relay_url: str) -> NostrEvent | None:
+    """Fetch the newest verified kind 0 event for a pubkey from one relay."""
     if not isinstance(pubkey_hex, str) or not _PUBKEY_HEX_RE.match(pubkey_hex):
         raise ValueError(
             f"pubkey_hex must be a 64-character lowercase hex string, "
@@ -82,10 +71,12 @@ async def get_profile(
         if best is None or event.created_at > best.created_at:
             best = event
 
-    if best is None:
-        return None
+    return best
 
-    content = best.content
+
+def _profile_from_event(event: NostrEvent) -> Profile:
+    """Parse a verified kind 0 event into a Profile."""
+    content = event.content
     if len(content) > _MAX_CONTENT_SIZE:
         raise ValueError(
             f"Profile event content too large ({len(content)} bytes). "
@@ -100,3 +91,20 @@ async def get_profile(
         ) from exc
 
     return Profile.from_metadata(data)
+
+
+async def get_profile(
+    pubkey_hex: str,
+    relay_url: str,
+) -> Profile | None:
+    """Fetch a user's profile from a relay.
+
+    Args:
+        pubkey_hex: The hex public key of the user.
+        relay_url: The relay URL to query.
+
+    Returns:
+        The Profile if found, None otherwise.
+    """
+    event = await _get_profile_event(pubkey_hex, relay_url)
+    return None if event is None else _profile_from_event(event)

@@ -67,6 +67,14 @@ asyncio.run(main())
 | `publish_profile(identity, profile, relay_url)` | `str` | Publish a complete profile. Returns event ID. |
 | `update_profile(identity, relay_url, **fields)` | `str` | Update specific fields without clobbering the rest. |
 | `get_profile(pubkey_hex, relay_url)` | `Profile \| None` | Read anyone's profile from a relay. |
+| `publish_profile_to_relays(identity, profile, relay_urls)` | `(str, dict)` | Sign once, publish the same event to every relay. Returns the event ID and the relays that failed. |
+| `update_profile_on_relays(identity, relay_urls, **fields)` | `(str, dict)` | Read the newest profile across the relays, merge once, publish the same event to every relay. |
+
+A relay that rejects the event raises `RuntimeError`. Kind 0 keys that `Profile` does not model (`display_name`, `lud06`, `bot` and any others) are kept in `Profile.extra` and written back unchanged on update.
+
+### Loading the identity
+
+Load the identity from the encrypted `.nostrkey` file, with the passphrase in the `NOSTRKEY_PASSPHRASE` environment variable, as in the Quick Start. `Identity.from_nsec(os.environ["NOSTR_NSEC"])` also works, but it leaves the private key unencrypted in the environment, so keep it for quick local tests.
 
 ## Profile Fields
 

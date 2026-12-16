@@ -7,8 +7,23 @@ from nostrkey import Identity
 from nostr_profile import Profile, publish_profile, get_profile, update_profile
 
 
+def load_identity() -> Identity:
+    """Load the agent's identity.
+
+    Preferred: the encrypted identity file (NOSTRKEY_FILE, default
+    my-identity.nostrkey) unlocked with NOSTRKEY_PASSPHRASE.
+    Fallback: a raw NOSTR_NSEC, which leaves the private key in the
+    environment unencrypted. Use it for quick local tests only.
+    """
+    passphrase = os.environ.get("NOSTRKEY_PASSPHRASE")
+    if passphrase:
+        path = os.environ.get("NOSTRKEY_FILE", "my-identity.nostrkey")
+        return Identity.load(path, passphrase=passphrase)
+    return Identity.from_nsec(os.environ["NOSTR_NSEC"])
+
+
 async def main():
-    identity = Identity.from_nsec(os.environ["NOSTR_NSEC"])
+    identity = load_identity()
     relay = os.environ.get("NOSTR_RELAY", "wss://relay.nostrkey.com")
 
     # Create and publish a profile

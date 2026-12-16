@@ -1,7 +1,7 @@
 """Data types for nostr-profile: Nostr kind 0 metadata."""
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 # Kind 0: replaceable metadata event (NIP-01)
 KIND_METADATA = 0
@@ -11,6 +11,9 @@ MAX_NAME_LENGTH = 100
 MAX_ABOUT_LENGTH = 2000
 MAX_URL_LENGTH = 2048
 MAX_FIELD_LENGTH = 500
+
+# The kind 0 keys Profile models as attributes. Every other key lives in extra.
+PROFILE_FIELDS = ("name", "about", "picture", "banner", "nip05", "lud16", "website")
 
 _NIP05_RE = re.compile(r"^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$")
 _URL_RE = re.compile(r"^https?://[^\s<>\"'`]+$")
@@ -66,6 +69,9 @@ class Profile:
         nip05: NIP-05 verification identifier (user@domain.tld).
         lud16: Lightning address for payments (user@domain.tld).
         website: Personal/project website URL.
+        extra: Kind 0 keys this type does not model (display_name, lud06,
+            bot, anything else another client wrote). Kept as read and
+            written back unchanged, so an update does not drop them.
     """
     name: str
     about: str = ""
@@ -74,6 +80,7 @@ class Profile:
     nip05: str = ""
     lud16: str = ""
     website: str = ""
+    extra: dict = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         if not isinstance(self.name, str) or not self.name.strip():
@@ -97,9 +104,11 @@ class Profile:
     def to_metadata(self) -> dict:
         """Convert to NIP-01 kind 0 content dict.
 
-        Only includes non-empty fields to keep the event clean.
+        Only includes non-empty fields to keep the event clean. Keys in
+        extra are passed through; a modeled field always wins over extra.
         """
-        meta: dict = {"name": self.name}
+        meta: dict = {k: v for k, v in self.extra.items() if k not in PROFILE_FIELDS}
+        meta["name"] = self.name
         if self.about:
             meta["about"] = self.about
         if self.picture:
@@ -120,7 +129,8 @@ class Profile:
 
         Tolerant of missing and malformed fields: only name is required.
         Fields that fail validation (e.g. malformed URLs from other clients)
-        are silently dropped rather than crashing the entire parse.
+        are silently dropped rather than crashing the entire parse. Keys
+        this type does not model are kept in extra.
         """
         name = data.get("name") or data.get("display_name") or ""
         if not isinstance(name, str) or not name:
@@ -172,6 +182,7 @@ class Profile:
             nip05=_safe_nip05(data.get("nip05", "")),
             lud16=_safe_lud16(data.get("lud16", "")),
             website=_safe_url(data.get("website", "")),
+            extra={k: v for k, v in data.items() if k not in PROFILE_FIELDS},
         )
 
     def diff(self, other: "Profile") -> dict[str, tuple]:
@@ -181,7 +192,7 @@ class Profile:
         for fields that differ.
         """
         changes: dict[str, tuple] = {}
-        for field_name in ("name", "about", "picture", "banner", "nip05", "lud16", "website"):
+        for field_name in PROFILE_FIELDS:
             old_val = getattr(self, field_name)
             new_val = getattr(other, field_name)
             if old_val != new_val:
