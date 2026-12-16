@@ -70,7 +70,8 @@ class Profile:
         lud16: Lightning address for payments (user@domain.tld).
         website: Personal/project website URL.
         extra: Kind 0 keys this type does not model (display_name, lud06,
-            bot, anything else another client wrote). Kept as read and
+            bot, anything else another client wrote), plus any modeled key
+            whose value as read failed validation. Kept as read and
             written back unchanged, so an update does not drop them.
     """
     name: str
@@ -105,9 +106,10 @@ class Profile:
         """Convert to NIP-01 kind 0 content dict.
 
         Only includes non-empty fields to keep the event clean. Keys in
-        extra are passed through; a modeled field always wins over extra.
+        extra are passed through; a non-empty modeled field always wins
+        over extra.
         """
-        meta: dict = {k: v for k, v in self.extra.items() if k not in PROFILE_FIELDS}
+        meta: dict = dict(self.extra)
         meta["name"] = self.name
         if self.about:
             meta["about"] = self.about
@@ -129,8 +131,9 @@ class Profile:
 
         Tolerant of missing and malformed fields: only name is required.
         Fields that fail validation (e.g. malformed URLs from other clients)
-        are silently dropped rather than crashing the entire parse. Keys
-        this type does not model are kept in extra.
+        are left empty rather than crashing the entire parse; the value as
+        read is kept in extra, next to the keys this type does not model,
+        so writing the profile back does not lose it.
         """
         name = data.get("name") or data.get("display_name") or ""
         if not isinstance(name, str) or not name:
@@ -174,7 +177,7 @@ class Profile:
             except ValueError:
                 return ""
 
-        return cls(
+        profile = cls(
             name=name,
             about=about,
             picture=_safe_url(data.get("picture", "")),
@@ -182,8 +185,12 @@ class Profile:
             nip05=_safe_nip05(data.get("nip05", "")),
             lud16=_safe_lud16(data.get("lud16", "")),
             website=_safe_url(data.get("website", "")),
-            extra={k: v for k, v in data.items() if k not in PROFILE_FIELDS},
         )
+        profile.extra = {
+            k: v for k, v in data.items()
+            if k not in PROFILE_FIELDS or (v and not getattr(profile, k))
+        }
+        return profile
 
     def diff(self, other: "Profile") -> dict[str, tuple]:
         """Compare two profiles and return what changed.

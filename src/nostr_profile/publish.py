@@ -102,7 +102,9 @@ def _merge(existing: Profile | None, fields: dict) -> Profile:
                 "Use publish_profile() to create a new profile."
             )
         return Profile(**changes)
-    return dataclasses.replace(existing, **changes)
+    # A field set here replaces any value kept in extra under the same key.
+    extra = {k: v for k, v in existing.extra.items() if k not in changes}
+    return dataclasses.replace(existing, **changes, extra=extra)
 
 
 async def publish_profile(

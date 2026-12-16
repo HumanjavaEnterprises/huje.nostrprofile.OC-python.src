@@ -279,6 +279,34 @@ async def test_update_profile_preserves_unmodeled_fields(monkeypatch):
 
 
 @pytest.mark.asyncio
+async def test_update_profile_keeps_modeled_fields_that_fail_validation(monkeypatch):
+    """Values another client wrote that this library would reject survive an update."""
+    existing = {
+        "name": "Johnny5",
+        "website": "example.com",
+        "lud16": "not an address",
+        "picture": "ipfs://bafyexample",
+    }
+    relays = FakeRelays({RELAY_A: [make_signed_event(OWNER_PRIV, existing)]}).install(monkeypatch)
+
+    await update_profile(_owner(), RELAY_A, about="v2")
+
+    assert _content(relays.published[RELAY_A][0]) == {**existing, "about": "v2"}
+
+
+@pytest.mark.asyncio
+async def test_update_profile_can_replace_or_clear_a_field_that_failed_validation(monkeypatch):
+    existing = {"name": "Johnny5", "website": "example.com", "picture": "ipfs://bafyexample"}
+    relays = FakeRelays({RELAY_A: [make_signed_event(OWNER_PRIV, existing)]}).install(monkeypatch)
+
+    await update_profile(_owner(), RELAY_A, website="https://example.com", picture="")
+
+    assert _content(relays.published[RELAY_A][0]) == {
+        "name": "Johnny5", "website": "https://example.com",
+    }
+
+
+@pytest.mark.asyncio
 async def test_update_on_relays_publishes_one_event_from_newest(monkeypatch):
     """Diverged relays converge: read newest, merge once, same event everywhere."""
     old = make_signed_event(OWNER_PRIV, {"name": "Old", "about": "old bio"}, created_at=1000)

@@ -6,6 +6,7 @@
 
 - `publish_profile` and `update_profile` raise `RuntimeError` when the relay rejects the event. Before, a rejected profile was reported as published.
 - `update_profile` keeps kind 0 keys the `Profile` type does not model (`display_name`, `lud06`, `bot` and any others) in the new `Profile.extra` and writes them back unchanged. Before, an update dropped them.
+- `update_profile` also keeps a modeled field whose value fails this library's validation (a `website` without a scheme, a non-HTTP `picture` URL, a malformed `lud16`). The field reads as empty on the `Profile`, the value as read is kept in `Profile.extra`, and it is written back unless the update sets that field. Before, such a value was dropped on the next update.
 - `support_skills/update-profile.py` reads the newest verified profile across the relays, merges once and publishes the same signed event to every relay. Before, it merged per relay, so relays could end up with different profiles. If no profile is found and a relay could not be read, it stops and publishes nothing.
 - `support_skills/setup-profile.py` signs once and publishes the same event to every relay.
 - Both scripts write the local profile cache with mode 0600.
