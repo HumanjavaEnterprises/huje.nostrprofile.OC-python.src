@@ -1,7 +1,8 @@
 """
 Nostr Profile Update
 Update specific fields of your agent's Nostr profile without losing the rest.
-Usage: python3 update-profile.py [--name "Name"] [--about "Bio"] [--picture "URL"] [--banner "URL"] [--relay "URL"]
+Usage: python3 update-profile.py [--name "Name"] [--about "Bio"] [--picture "URL"] [--banner "URL"]
+       [--website "URL"] [--lud16 "user@domain"] [--nip05 "user@domain"] [--relay "URL"]
 
 Only the fields you pass will be changed. Everything else stays the same.
 

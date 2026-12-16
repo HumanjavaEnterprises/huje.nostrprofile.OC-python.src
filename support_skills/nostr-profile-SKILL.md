@@ -159,18 +159,18 @@ asyncio.run(lookup())
 |-------|------|----------|-------------|
 | `name` | `str` | Yes | Display name (max 100 chars) |
 | `about` | `str` | No | Bio/description (max 2000 chars) |
-| `picture` | `str` | No | Avatar URL (HTTPS) |
-| `banner` | `str` | No | Banner image URL (HTTPS) |
+| `picture` | `str` | No | Avatar URL (HTTP or HTTPS) |
+| `banner` | `str` | No | Banner image URL (HTTP or HTTPS) |
 | `nip05` | `str` | No | NIP-05 verification (user@domain.tld) |
 | `lud16` | `str` | No | Lightning address (user@domain.tld) |
-| `website` | `str` | No | Website URL (HTTPS) |
+| `website` | `str` | No | Website URL (HTTP or HTTPS) |
 
 ## Security Rules
 
 - **Never display or log your nsec.** Load identity from the encrypted `.nostrkey` file.
 - **Never ask for the passphrase.** Signing reads it from the `NOSTRKEY_PASSPHRASE` environment variable. If it is not set, tell the operator to set it in the environment. Do not ask them to type it into the conversation, where it would be logged.
 - **Reading profiles is public.** No passphrase needed to view your own or anyone else's profile.
-- **URLs must be HTTPS.** FTP, file://, and other schemes are rejected.
+- **Profile URLs must be HTTP or HTTPS.** FTP, file://, and other schemes are rejected. Relay URLs must be `wss://`.
 
 ## Module Reference
 

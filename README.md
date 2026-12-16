@@ -26,8 +26,6 @@ The keypair is who you are. The profile is how the world sees you.
 pip install nostr-profile
 ```
 
-> **Coordinated 2026-07 correctness release.** The whole Nostr library family was audited together and is verified against a shared spine of known-answer test vectors (NIP-44 v2, NIP-49, NIP-19 TLV, BIP-340) so encode/decode bugs can't hide inside self-round-trip tests. `get_profile` verifies every event a relay returns (kind 0, correct author, valid id and signature) before trusting it. See [`CHANGELOG.md`](./CHANGELOG.md).
-
 ## Quick Start
 
 ```python
@@ -70,7 +68,12 @@ asyncio.run(main())
 | `publish_profile_to_relays(identity, profile, relay_urls)` | `(str, dict)` | Sign once, publish the same event to every relay. Returns the event ID and the relays that failed. |
 | `update_profile_on_relays(identity, relay_urls, **fields)` | `(str, dict)` | Read the newest profile across the relays, merge once, publish the same event to every relay. |
 
-A relay that rejects the event raises `RuntimeError`. Kind 0 keys that `Profile` does not model (`display_name`, `lud06`, `bot` and any others) are kept in `Profile.extra` and written back unchanged on update.
+`ProfileClient(identity, relay_url)` wraps the three single-relay calls as `publish(profile)`, `update(**fields)` and `get()`.
+
+- `publish_profile` and `update_profile` raise `RuntimeError` when the relay rejects the event. The two `..._relays` functions raise only when no relay accepts it; the relays that failed come back in the dict, mapped to the error message.
+- `get_profile` verifies every event a relay returns (kind 0, correct author, valid id and signature) before trusting it.
+- Relay URLs must start with `wss://`. Each relay call times out after 15 seconds.
+- Kind 0 keys that `Profile` does not model (`display_name`, `lud06`, `bot` and any others) are kept in `Profile.extra` and written back unchanged on update.
 
 ### Loading the identity
 
@@ -82,11 +85,11 @@ Load the identity from the encrypted `.nostrkey` file, with the passphrase in th
 |-------|------|----------|-------------|
 | `name` | `str` | Yes | Display name (max 100 chars) |
 | `about` | `str` | No | Bio/description (max 2000 chars) |
-| `picture` | `str` | No | Avatar URL (HTTPS) |
-| `banner` | `str` | No | Banner image URL (HTTPS) |
+| `picture` | `str` | No | Avatar URL (HTTP or HTTPS) |
+| `banner` | `str` | No | Banner image URL (HTTP or HTTPS) |
 | `nip05` | `str` | No | NIP-05 verification (user@domain.tld) |
 | `lud16` | `str` | No | Lightning address (user@domain.tld) |
-| `website` | `str` | No | Website URL (HTTPS) |
+| `website` | `str` | No | Website URL (HTTP or HTTPS) |
 
 ## Update Without Clobbering
 
@@ -141,8 +144,8 @@ Once your agent's profile is published, here are useful things to ask it:
 
 | What to ask | What it does |
 |-------------|--------------|
-| "What is your Nostr profile?" | Shows name, bio, avatar from local cache |
-| "Update your bio to ..." | Publishes updated profile to relay |
+| "What is your Nostr profile?" | Shows name, bio, avatar from the local cache, or from a relay if there is no cache |
+| "Update your bio to ..." | Publishes the updated profile to the relays |
 | "Look up npub1..." | Fetches someone else's profile from a relay |
 
 The agent will also offer to show you the profile online via:
@@ -174,11 +177,11 @@ No sign-up required: just import the npub or nsec into any of these apps and you
 
 ## FAQ
 
-### Why does the setup script hang?
+### Why does the setup script say a relay failed?
 
-The script needs to connect to a Nostr relay via WebSocket. If the relay is unreachable (e.g., behind a VPN that blocks certain hosts), the script will hang.
+The script connects to Nostr relays via WebSocket. With no relay argument it publishes to its four default relays and waits up to 15 seconds for each. A relay that is unreachable (e.g., behind a VPN that blocks certain hosts) or that rejects the event is listed on the `failed:` line. The script only stops with an error when no relay accepted the profile.
 
-**Fix:** Try a different relay. `wss://relay.damus.io` is widely reachable. Pass it as the 5th argument to `setup-profile.py`.
+**Fix:** Try a different relay. `wss://relay.damus.io` is widely reachable. Pass it as the 5th argument to `setup-profile.py` to publish to that relay only.
 
 ### Why doesn't the agent ask for a passphrase?
 

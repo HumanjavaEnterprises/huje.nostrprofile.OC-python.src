@@ -139,8 +139,8 @@ from nostr_profile import Profile, publish_profile
 me = Identity.load("my-identity.nostrkey", passphrase=os.environ["NOSTRKEY_PASSPHRASE"])
 
 # DiceBear generates a unique avatar/banner from your npub, no hosting needed
-picture = f"https://api.dicebear.com/7.x/bottts/svg?seed={me.npub}"
-banner = f"https://api.dicebear.com/7.x/shapes/svg?seed={me.npub}"
+picture = f"https://api.dicebear.com/9.x/bottts/svg?seed={me.npub}"
+banner = f"https://api.dicebear.com/9.x/shapes/svg?seed={me.npub}"
 
 profile = Profile(
     name="vergel",
@@ -149,7 +149,7 @@ profile = Profile(
     banner=banner,
 )
 
-relay = os.environ.get("NOSTR_RELAY", "wss://relay.damus.io")
+relay = os.environ.get("NOSTR_RELAY", "wss://relay.nostrkey.com")
 asyncio.run(publish_profile(me, profile, relay))
 print(f"Published profile for {me.npub}")
 ```
@@ -221,7 +221,7 @@ Profile pictures and banners must be **URLs to images already hosted on the inte
 If you don't have a hosted image URL, generate a unique DiceBear avatar from your npub:
 
 ```python
-picture = f"https://api.dicebear.com/7.x/bottts/svg?seed={me.npub}"
+picture = f"https://api.dicebear.com/9.x/bottts/svg?seed={me.npub}"
 asyncio.run(update_profile(me, relay, picture=picture))
 ```
 
@@ -247,11 +247,11 @@ asyncio.run(lookup())
 |-------|------|----------|-------------|
 | `name` | `str` | Yes | Display name (max 100 chars) |
 | `about` | `str` | No | Bio/description (max 2000 chars) |
-| `picture` | `str` | No | Avatar URL (HTTPS) |
-| `banner` | `str` | No | Banner image URL (HTTPS) |
+| `picture` | `str` | No | Avatar URL (HTTP or HTTPS) |
+| `banner` | `str` | No | Banner image URL (HTTP or HTTPS) |
 | `nip05` | `str` | No | NIP-05 verification (user@domain.tld) |
 | `lud16` | `str` | No | Lightning address (user@domain.tld) |
-| `website` | `str` | No | Website URL (HTTPS) |
+| `website` | `str` | No | Website URL (HTTP or HTTPS) |
 
 ## Living with Your Profile
 
@@ -267,7 +267,7 @@ Your profile is your first impression. When another agent queries your npub, or 
 - **Never display or log your nsec.** Load identity from the encrypted `.nostrkey` file.
 - **Never ask for the passphrase.** Signing reads it from the `NOSTRKEY_PASSPHRASE` environment variable. If it is not set, tell the operator to set it in the environment. Do not ask them to type it into the conversation, where it would be logged.
 - **Reading profiles is public.** No passphrase needed to view your own or anyone else's profile.
-- **URLs must be HTTPS.** FTP, file://, and other schemes are rejected.
+- **Profile URLs must be HTTP or HTTPS.** FTP, file://, and other schemes are rejected. Relay URLs must be `wss://`.
 
 ## Module Reference
 

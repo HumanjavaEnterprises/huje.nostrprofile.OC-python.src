@@ -13,7 +13,7 @@ pytest -v
 
 - `src/nostr_profile/`: package source
   - `types.py`: Profile dataclass, field validation, metadata serialization, diff
-  - `publish.py`: publish_profile, update_profile (kind 0 replaceable events), ProfileClient (stateful identity+relay wrapper with redacted __repr__)
+  - `publish.py`: publish_profile, update_profile, publish_profile_to_relays, update_profile_on_relays (kind 0 replaceable events), ProfileClient (stateful identity+relay wrapper with redacted __repr__)
   - `read.py`: get_profile (fetch kind 0 from relay, verify-before-use)
 - `tests/`: pytest suite
 - `clawhub/`: OpenClaw skill metadata
@@ -32,6 +32,6 @@ pytest -v
 - URLs validated as HTTP/HTTPS, capped at 2048 chars
 - NIP-05 and lud16 validated as user@domain.tld format
 - Name max 100 chars, about max 2000 chars
-- Relay queries capped at 100 events
-- `to_metadata` only includes non-empty fields
+- Relay queries capped at 100 events, relay calls time out after 15 seconds, relay URLs must be `wss://`
+- `to_metadata` writes the keys in `extra` plus the non-empty modeled fields (a non-empty modeled field wins over the same key in `extra`)
 - Version must be bumped in 5 places: pyproject.toml, __init__.py, clawhub/SKILL.md, clawhub/metadata.json, support_skills/nostr-profile-SKILL.md (`tests/test_doc_versions.py` checks the skill files)
